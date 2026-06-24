@@ -1,0 +1,12 @@
+service:
+  name: payment-service
+  host: 0.0.0.0
+  port: 8002
+
+gateway:
+  provider: mock-gateway
+  timeout_seconds: 5
+  retry_count: 2
+
+logging:
+  level: INFO

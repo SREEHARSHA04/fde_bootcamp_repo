@@ -1,0 +1,11 @@
+service:
+  name: checkout-service
+  host: 0.0.0.0
+  port: 8003
+
+downstream:
+  auth_service_url: http://auth-service:8001
+  payment_service_url: http://payment-service:8002
+
+logging:
+  level: INFO
