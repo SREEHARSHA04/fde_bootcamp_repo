@@ -11,7 +11,7 @@ class MockPaymentGateway:
             return {
                 "status": "failed",
                 "transaction_id": None,
-                "message": "payment token missing"
+                "message": "payment token missing or null"
             }
 
         if amount <= 0:
