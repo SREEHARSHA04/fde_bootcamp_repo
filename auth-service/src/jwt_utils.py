@@ -10,7 +10,7 @@ def validate_bearer_token(authorization: str) -> dict:
         return {
             "valid": False,
             "subject": None,
-            "message": "malformed authorization header"
+            "message": "invalid authorization header format"
         }
 
     token = authorization.replace("Bearer ", "", 1).strip()
