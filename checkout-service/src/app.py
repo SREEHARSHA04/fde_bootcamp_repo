@@ -4,7 +4,6 @@ from service_client import validate_auth, process_payment
 
 app = FastAPI(title="checkout-service")
 
-
 @app.get("/health")
 def health():
     return {
@@ -12,9 +11,12 @@ def health():
         "status": "healthy"
     }
 
-
 @app.post("/checkout", response_model=CheckoutResponse)
 def checkout(request: CheckoutRequest):
+
+    if not request.authorization:
+        raise HTTPException(status_code=401, detail="authorization token missing")
+
     if not request.items:
         raise HTTPException(status_code=400, detail="cart items cannot be empty")
 
